@@ -266,6 +266,8 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 		flex-direction: column;
 		justify-content: center;
 		padding-block: 2rem;
+		/* so this doesn't get so close to the edge in mobile view */
+		padding-inline: 1rem;
 	}
 
 	.builtonpassion .section__secondary-content {
@@ -360,6 +362,7 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 	}
 
 	.section__heading {
+		/* keep this as 2rem, tried bigger, gets a bit messy */
 		font-size: 2rem;
 		font-weight: lighter;
 		line-height: 1.2;

@@ -472,8 +472,6 @@ import grcKey from "../js/grcKey.js";
 	/* hack to stop chrome autocomplete turning the input blue */
 	/* from: https://stackoverflow.com/questions/55131944/how-to-remove-blue-background-on-chrome-autocomplete */
 
-	/* nah this leaves a blue outline, presumably something to do with the transparent border */
-	/*
 	input:-webkit-autofill,
 	input:-webkit-autofill:hover,
 	input:-webkit-autofill:focus,
@@ -485,12 +483,14 @@ import grcKey from "../js/grcKey.js";
 	select:-webkit-autofill:focus {
 		-webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
 	}
-	*/
 
 	.contactsection__form {
 		/* variables for input border styles */
 		--border-thickness: 1.5px;
 		--border-radius: 0;
+
+		/* transition duration */
+		--transitionMedium: 250ms;
 
 		display: flex;
 		flex-direction: column;
@@ -507,7 +507,8 @@ import grcKey from "../js/grcKey.js";
 
 	.contactsection__form :is(input, textarea) {
 		/* we need invisible or same-colour-as-background borders here to prevent layout shift */
-		border: var(--border-thickness) solid transparent;
+		/* transparent didn't work with the chrome autocomplete hack (see above), so it has to be white */
+		border: var(--border-thickness) solid hsl(var(--white));
 		border-radius: var(--border-radius);
 		/* outline: none; */
 		margin: 0;
@@ -516,7 +517,7 @@ import grcKey from "../js/grcKey.js";
 		/* padding-inline: 0.2rem; */
 
 		/* animate the border-color change? */
-		transition: all ease-in-out 250ms;
+		transition: all ease-in-out var(--transitionMedium);
 	}
 
 	.contactsection__form :is(input, textarea):focus-visible {
@@ -685,7 +686,7 @@ import grcKey from "../js/grcKey.js";
 	}
 
 	.contact-error-content {
-		transition: all ease-in-out 250ms;
+		transition: all ease-in-out var(--transitionMedium);
 	}
 </style>
 
