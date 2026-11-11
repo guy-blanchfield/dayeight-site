@@ -20,6 +20,30 @@ for (const inputParent of inputParents) {
 	inputParent.addEventListener("click", focusInput);
 }
 
+// temporary testing buttons
+/*
+const fadeinbutton = document.getElementById("fadeinbutton");
+const fadeoutbutton = document.getElementById("fadeoutbutton");
+fadeinbutton.addEventListener("click", () => {
+	console.log("fade in");
+	setVisible(contactsuccess, true);
+});
+fadeoutbutton.addEventListener("click", () => {
+	console.log("fade out");
+	setVisible(contactsuccess, false);
+});
+*/
+
+// transitionend event listener for the submit button
+// so we can show the success message in its place
+
+contactsubmit.addEventListener("transitionend", (e) => {
+	console.log("submit button transition ended", e.propertyName);
+	if (e.propertyName == "opacity" || e.propertyName == "visibility") {
+		// show the success message
+		setVisible(contactsuccess, true);
+	}
+});
 function focusInput() {
 	// NB we can't use event.target here because that's the element that was clicked
 	// what we want is the element that triggered the event (inputParent) so we need 'this'
@@ -80,6 +104,8 @@ contactform.addEventListener("focusout", focusEventHandler);
 // don't need this for the time being
 // don't think we even need the  prevent default here, the recaptcha callback will handle everything
 // don't think the form is even submitting
+
+// i think we'll need it now we're programmatically executing the recaptcha challenge
 contactform.addEventListener("submit", (e) => {
 	// console.log("submitted");
 	e.preventDefault();
@@ -89,6 +115,20 @@ contactform.addEventListener("submit", (e) => {
 
 	console.log("Submit event fired");
 	// submitForm();
+
+	if (validateForm() === true) {
+		console.log("Form validated. LFG.");
+		// displayLoading();
+		// pass the token into fetchform because previously the token was set in the fetch
+		// after the recaptcha callback (verifyRecaptcha) sets recaptchaResponse to the token
+		// fetchForm(token);
+		// execute the recaptcha
+		console.log("executing the recaptcha");
+		grecaptcha.execute();
+	} else {
+		console.log("Form didn't validate. Go figure.");
+		console.log("NOT executing the recaptcha");
+	}
 });
 
 // little function to remove hyphen from input names (e.target.name)
@@ -100,6 +140,15 @@ function removeHyphen(str) {
 	// const newstr = splitstr.join('');
 	// return newstr;
 	return str.split("-").join("");
+}
+
+// to get the input id from the inputnames string
+// prefix will always be "contact"
+function addHyphen(input, prefix) {
+	const suffix = input.substring(prefix.length, input.length);
+	const id = prefix + "-" + suffix;
+	console.log("addHyphen id:", id);
+	return id;
 }
 
 function focusEventHandler(e) {
@@ -153,15 +202,21 @@ function checkInputErrors() {
 function submitForm(token) {
 	console.log("SubmitForm function running, hopefully from the callback! Token is ", token);
 
-	if (validateForm() === true) {
-		console.log("Form validated. LFG.");
-		displayLoading();
-		// pass the token into fetchform because previously the token was set in the fetch
-		// after the recaptcha callback (verifyRecaptcha) sets recaptchaResponse to the token
-		fetchForm(token);
-	} else {
-		console.log("Form didn't validate. Go figure.");
-	}
+	// we don't need to validate the form here bc it gets validated by the submit button click event cb function
+	// the cb function executes the recaptcha if validateForm returns true
+	// and the recaptcha runs onSubmit with the token when once the challenge is complete
+	// onSubmit just passes the token into the submitForm function call
+
+	// it's convoluted because the recaptcha cb (onSubmit) has to be inline i.e. in contact.astro not here in contact.js
+	// it'll probably work with this as the cb tbh, but let's get it working first!
+
+	displayLoading();
+	// pass the token into fetchform because previously the token was set in the fetch
+	// after the recaptcha callback (verifyRecaptcha) sets recaptchaResponse to the token
+	fetchForm(token);
+
+	// disable the inputs
+	disableInputs(inputnames);
 }
 
 // validates the whole form
@@ -230,7 +285,7 @@ function validateInput(input) {
 			const r = /^\S+@\S+$/;
 			if (contactemail.value !== "" && r.test(contactemail.value) !== true) {
 				// errorMsg = "Please provide a properly formatted email address";
-				errorMsg = "Please enter an email address";
+				errorMsg = "Please enter a valid email address";
 			}
 
 			// check for maxlength
@@ -329,7 +384,6 @@ function errorMessage(input, text) {
 	} else {
 		errorElement.classList.remove("show");
 	}
-
 	// console.log(targetElement);
 }
 
@@ -337,10 +391,10 @@ function highlightField(input, err) {
 	// traversing the dom again, even though I'm sure there's a better way
 	// 7 being the length of "contact" - we're trying to find what's after contact
 	// e.g. contactNAME, contactEMAIL
-	const id = input.substring(7, input.length);
+	const id = addHyphen(input, "contact");
 	// console.log("id:", id);
-	const targetField = document.getElementById("contact-" + id);
-	// console.log("targetField:", targetField);
+	const targetField = document.getElementById(id);
+	console.log("targetField:", targetField);
 	if (err) {
 		targetField.classList.add("invalid-input");
 	} else {
@@ -362,7 +416,19 @@ async function fetchForm(token) {
 
 	console.log("Doing the fetch function", contactObj);
 
+	// temp stuff for testing -------------------------------------
 	/*
+	// remove the loading animation
+	document.getElementById("loading-div").remove();
+
+	// unfocus the submit button
+	contactsubmit.blur();
+
+	// hide the submit button
+	setVisible(contactsubmit, false);
+	// -------------------------------------------
+	*/
+
 	try {
 		// await the fetch
 		const fetchResponse = await fetch("/php/contact_process.php", {
@@ -387,19 +453,27 @@ async function fetchForm(token) {
 
 		console.log("Fetch was successful I guess", text);
 
+		// remove the loading animation
+		document.getElementById("loading-div").remove();
+
+		// unfocus the submit button
+		contactsubmit.blur();
+
 		// hide the submit button
 		setVisible(contactsubmit, false);
 
 		// show the success message
-		setVisible(contactsuccess, true);
+		// don't do this here, it needs to happen after the submit button has gone
+		// honestly, tried it, it looks weird
+		// do the transitionend thing (contactsubmit.addEventListener("click", basically setVisible if the event propertyName is right))
+		// setVisible(contactsuccess, true);
 	} catch (error) {
 		// do something with the error
 		console.error(`Could not do the fetch: ${error}`);
 	}
-
-	*/
 }
 
+// don't think we need this anymore bc we're programmatically executing the recaptcha once all validation is done
 function verifyRecaptcha(token) {
 	console.log("verify recaptcha");
 	recaptchaResponse = token;
@@ -417,6 +491,8 @@ function verifyRecaptcha(token) {
 }
 
 // for when the recaptcha expires - see html attribute data-expired-callback="handleCaptchaExpired"
+// don't think we need this anymore bc we're programmatically executing the recaptcha once all validation is done
+// but maybe consider it in the future so user can submit multiple messages?
 function recaptchaExpired() {
 	// console.log('recaptcha expired!');
 	recaptchaResponse = "";
@@ -463,6 +539,13 @@ function resetForm() {
 }
 */
 
+// disable the inputs on submitting form
+function disableInputs(inputs) {
+	for (const input of inputs) {
+		document.getElementById(addHyphen(input, "contact")).disabled = true;
+	}
+}
+
 // when fetch starts (when submit passes all the validation)
 function displayLoading() {
 	// change the submit button textcontent
@@ -473,8 +556,10 @@ function displayLoading() {
 	// contactsubmit.textContent = "LOADING YEAH?";
 
 	const loadingDiv = document.createElement("div");
+	loadingDiv.id = "loading-div";
 	loadingDiv.classList.add("loading");
 	contactsubmit.appendChild(loadingDiv);
+
 	// console.log('building the loadingDiv');
 }
 
@@ -510,4 +595,12 @@ function setVisible(element, visible) {
 
 	element.setAttribute("data-visible", dataVisible);
 	element.setAttribute("aria-hidden", ariaHidden);
+
+	// the fadein / fadeout utility classes (in global.css) sets both visibility and opacity
+
+	if (visible) {
+		element.classList.add("fadein");
+	} else {
+		element.classList.add("fadeout");
+	}
 }

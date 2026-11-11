@@ -84,7 +84,7 @@ const emailObf = obfuscateEmail("hello@dayeightagency.co.uk", 156);
 					<!-- aligned right, but centred within outer container -->
 					<div class="contact__content">
 						<h2 class="contact__heading">
-							<a href="contact" class="contact__heading__link">Say hello<span class="text-accent2">.</span></a>
+							<a href="/contact/" class="contact__heading__link">Say hello<span class="text-accent2">.</span></a>
 						</h2>
 
 						<!-- <span class="contact__email-span" set:html={emailObfLink} /> -->
@@ -119,14 +119,6 @@ const emailObf = obfuscateEmail("hello@dayeightagency.co.uk", 156);
 <script src="/src/js/decodeEmail.js"></script>
 
 <style>
-	/* putting the scroll-padding-top here for the time being, maybe we'll only need it on the home page..? */
-	html {
-		/* take a bit of header-height so it overshoots a bit */
-		scroll-padding-top: calc(var(--header-height) - 3rem);
-		/* scroll-padding-top: var(--header-height); */
-		/* scroll-padding-top: 2.5rem; */
-	}
-
 	/* ---------------------------- about us section ---------------------------- */
 
 	.about-us {
@@ -254,6 +246,12 @@ const emailObf = obfuscateEmail("hello@dayeightagency.co.uk", 156);
 		text-decoration: none;
 	}
 
+	.contact__heading .contact__heading__link:is(:hover, :focus-visible) {
+		color: hsl(var(--accent3));
+		outline: none;
+	}
+
+	/* for the full stop on say hello link! */
 	.contact__heading .contact__heading__link:is(:hover, :focus-visible) .text-accent2 {
 		color: hsl(var(--accent));
 	}

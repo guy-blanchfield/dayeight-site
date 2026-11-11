@@ -126,7 +126,7 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 						impression, grow and connect with the people that matter most.
 					</p>
 
-					<div class="content__button serif-regular content__button--green">See our work.</div>
+					<a href="/work/" class="content__button serif-regular content__button--green">See our work.</a>
 				</div>
 			</section>
 
@@ -221,7 +221,7 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 		gap: 1rem;
 
 		padding-block: 2rem;
-		padding-inline: 1.2rem;
+		padding-inline: 1rem;
 
 		/* border: 1px solid pink; */
 	}
@@ -309,17 +309,30 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 	/* specifically for the button in the .intro section */
 	/* (content__button styles are in global.css) */
 	.intro .content__button {
-		font-size: 2.5rem;
-		min-width: 50%;
+		font-size: 2rem;
+		min-width: 75%;
 		/* border: 1px solid fuchsia; */
 	}
 
 	/* specifically for the button in the .letscreate section */
 	.letscreate .content__button {
-		font-size: 2.5rem;
-		min-width: 75%;
+		font-size: 2rem;
+		min-width: 90%;
 		margin-block-start: 1rem;
 		/* border: 1px solid fuchsia; */
+	}
+
+	@media (min-width: 992px) {
+		.intro .content__button {
+			font-size: 2.5rem;
+			min-width: 50%;
+		}
+
+		/* specifically for the button in the .letscreate section */
+		.letscreate .content__button {
+			font-size: 2.5rem;
+			min-width: 75%;
+		}
 	}
 
 	.picture-section img {

@@ -46,7 +46,7 @@ import grcKey from "../js/grcKey.js";
 						ambitious brands stand out through branding, design, social, content and creative communication.
 					</p>
 
-					<p>Pop us a message. Say hello. Let's see where it takes us.</p>
+					<p>Pop us a message. &nbsp;<a href="#sayhello">Say hello</a>. &nbsp;Let's see where it takes us.</p>
 				</div>
 			</div>
 
@@ -76,7 +76,7 @@ import grcKey from "../js/grcKey.js";
 					e. <a href={`${emailObf}`} class="eml-protected contactpage__mailto hidden">{emailObf}</a>
 				</div> -->
 
-					<h2 class="contactsection__heading serif-regular">Say hello.</h2>
+					<h2 class="contactsection__heading serif-regular" id="sayhello">Say hello.</h2>
 
 					<form action="?" method="post" class="contactsection__form" id="contact-form" novalidate>
 						<!-- group the inputs is their own div -->
@@ -126,14 +126,17 @@ import grcKey from "../js/grcKey.js";
 						<!-- now using invisible recaptcha -->
 						<!-- </div> -->
 
+						<!-- invisible recaptcha div (instead of binding the recaptcha to the submit button) -->
+						<!-- see: https://developers.google.com/recaptcha/docs/invisible#programmatic_execute -->
+
+						<div class="g-recaptcha" data-sitekey={grcKey} data-callback="onSubmit" data-size="invisible"></div>
+
 						<!-- button type submit here NOT input type submit so we can add the waiting animation inside it i think? -->
 						<button
 							type="submit"
-							class="g-recaptcha contact-submit content__button content__button--pink serif-regular"
+							class="contact-submit content__button content__button--pink serif-regular"
 							name="contact-submit"
-							id="contact-submit"
-							data-sitekey={grcKey}
-							data-callback="onSubmit">Send.</button
+							id="contact-submit">Send.</button
 						>
 					</form>
 
@@ -149,9 +152,15 @@ import grcKey from "../js/grcKey.js";
 					</div>
 					-->
 
+					<!-- temporay button to test fadeins -->
+					<!--  
+					<button id="fadeinbutton">Fade in</button>
+					<button id="fadeoutbutton">Fade out</button>
+					-->
+
 					<!-- success message -->
-					<div id="contact-success" class="contact-success" data-visible="false" aria-hidden="true">
-						Thank you for your message
+					<div id="contact-success" class="contact-success serif-regular" data-visible="false" aria-hidden="true">
+						Thank you for your message.
 					</div>
 				</div>
 			</section>
@@ -295,7 +304,7 @@ import grcKey from "../js/grcKey.js";
 		gap: 1rem;
 
 		padding-block: 2rem;
-		padding-inline: 1.2rem;
+		padding-inline: 1rem;
 
 		/* border: 1px solid pink; */
 	}
@@ -362,15 +371,15 @@ import grcKey from "../js/grcKey.js";
 	}
 
 	.contactpage__content p a {
-		text-decoration: none;
-		color: hsl(var(--accent4));
+		color: hsl(var(--accent3));
+		text-decoration: underline;
+		text-underline-offset: 0.33rem;
 		/* color: hsl(var(--babyblue)); */
 		/* line-height: 2; */
 	}
 
 	.contactpage__content p a:is(:hover, :focus-visible) {
-		text-decoration: underline;
-		text-underline-offset: 0.33rem;
+		text-decoration: none;
 		/* color: hsl(var(--accent)); */
 		/* color: hsl(var(--babyblue)); */
 	}
@@ -382,9 +391,10 @@ import grcKey from "../js/grcKey.js";
 		align-items: center;
 
 		/* padding has to be on the section not the content div because of the map bg on the content div */
-		padding-block: 2rem;
-		padding-inline-start: 1.3rem;
-		padding-inline-end: 1rem;
+		padding-block-start: 2rem;
+		padding-block-end: 4rem;
+		/* padding-inline-start: 1.2rem; */
+		padding-inline: 1rem;
 
 		/* border: 3px solid cyan; */
 	}
@@ -412,7 +422,7 @@ import grcKey from "../js/grcKey.js";
 		.contactpage__contactsection {
 			/* padding has to be on the section not the content div */
 			/* because the map image is a background on the content div so the padding doesn't apply */
-			padding-block-start: 2rem;
+			/* padding-block-start: 2rem; */
 			padding-block-end: 6rem;
 			padding-inline-start: 4rem;
 			padding-inline-end: 2rem;
@@ -424,6 +434,18 @@ import grcKey from "../js/grcKey.js";
 			background-position: top 0rem right 0rem;
 		}
 	}
+
+	/*
+	.content__text-link {
+		color: hsl(var(--teal));
+		text-decoration: underline;
+		text-underline-offset: 0.5rem;
+	}
+
+	.content__text-link:is(:hover, :focus-visible) {
+		text-decoration: none;
+	}
+	*/
 
 	/* email is the div */
 	.contactpage__email {
@@ -613,6 +635,8 @@ import grcKey from "../js/grcKey.js";
 		min-height: 3rem;
 		margin-block-start: 2rem;
 		outline: none;
+		opacity: 1;
+		transition: all ease-in-out var(--transitionMedium);
 	}
 
 	.contactsection__form button:is(:focus-visible) {
@@ -629,25 +653,47 @@ import grcKey from "../js/grcKey.js";
 		outline: none;
 	}
 
+	.contactsection__form button.removed {
+		display: none;
+	}
+
 	.contactsection__recaptcha {
 		margin-block-start: 2rem;
 	}
 
 	/* submit button */
-	.contact-submit[data-visible="false"] {
-		opacity: 0;
+	/* need all the selectors here because specificity */
+	.contactsection__form button.contact-submit[data-visible="false"] {
+		/* opacity: 0; */
 		visibility: hidden;
 	}
 
 	/* success message */
 	.contact-success {
 		display: flex;
-		justify-content: center;
-		align-items: center;
+		justify-content: start;
+		align-items: start;
+
+		margin-block-start: -3rem;
+
+		color: hsl(var(--white));
+		font-size: 1.5rem;
+		letter-spacing: -1px;
+		line-height: 1;
+		text-wrap: balance;
+
+		/* border: 1px solid fuchsia; */
 
 		/* transform: translateY(-100%); */
 		visibility: hidden;
 		opacity: 0;
+		/* transition: all ease-in-out var(--transitionMedium); */
+	}
+
+	@media (min-width: 992px) {
+		.contact-success {
+			font-size: 2rem;
+		}
 	}
 
 	.contact-success[data-visible="true"] {
