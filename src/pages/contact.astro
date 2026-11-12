@@ -503,7 +503,15 @@ import grcKey from "../js/grcKey.js";
 	select:-webkit-autofill,
 	select:-webkit-autofill:hover,
 	select:-webkit-autofill:focus {
-		-webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+		-webkit-box-shadow: 0 0 0px 1000px hsl(var(--white)) inset !important;
+	}
+
+	/* also for the :disabled pseudoclass */
+	input:-webkit-autofill:disabled,
+	textarea:-webkit-autofill:disabled,
+	select:-webkit-autofill:disabled {
+		-webkit-box-shadow: 0 0 0px 1000px hsl(var(--lightestgrey)) inset !important;
+		/* color: hsl(var(--darkgrey)) !important; */
 	}
 
 	.contactsection__form {
@@ -549,6 +557,14 @@ import grcKey from "../js/grcKey.js";
 		/* background-color: #eee; */
 	}
 
+	.contactsection__form :is(input, textarea):disabled {
+		border: var(--border-thickness) solid hsl(var(--lightestgrey));
+		background-color: hsl(var(--lightestgrey));
+		/* can't seem to override the chrome autofill colour for :disabled */
+		/* so just go with something close to black here, so the difference will be minimal, less noticeable */
+		color: hsl(var(--black));
+	}
+
 	/* consider rethinking the form validation using native :invalid functionality */
 	/* but for now we'll just apply a class to the input / textarea if if fails validation */
 	.contactsection__form :is(input, textarea).invalid-input {
@@ -571,6 +587,11 @@ import grcKey from "../js/grcKey.js";
 		padding-inline-end: 0.7rem;
 	}
 
+	/* when the input is disabled */
+	.contactsection__form .input-and-label:has(:disabled) {
+		background-color: hsl(var(--lightestgrey));
+	}
+
 	.contactsection__form .input-and-label > * {
 	}
 
@@ -591,15 +612,24 @@ import grcKey from "../js/grcKey.js";
 		resize: none;
 	}
 
+	.contactsection__form textarea:disabled {
+		background-color: hsl(var(--lightestgrey));
+	}
+
 	.contactsection__form .textarea-and-label {
 		display: flex;
 		flex-direction: column;
 		background-color: hsl(var(--white));
-		border: 1px solid green;
+		/* border: 1px solid green; */
 		/* padding: 0.5rem; */
 		padding-block: 0.2rem;
 		padding-inline-start: 0.5rem;
 		padding-inline-end: 0.7rem;
+	}
+
+	/* when the textarea is disabled */
+	.contactsection__form .textarea-and-label:has(:disabled) {
+		background-color: hsl(var(--lightestgrey));
 	}
 
 	.contactsection__form label {
@@ -608,6 +638,14 @@ import grcKey from "../js/grcKey.js";
 		/* opacity: 66%; */
 		color: hsl(var(--lightgreynavy));
 		/* font-size: small; */
+	}
+
+	.contactsection__form label:has(+ :disabled) {
+		color: hsl(var(--lightergrey));
+	}
+
+	.contactsection__form label:has(+ :disabled) span.label-required {
+		color: hsl(var(--lightergrey));
 	}
 
 	.contactsection__form label span.label-required {
