@@ -80,7 +80,7 @@ if ($contentType === "application/json") {
         $msg = filter_var($data["msg"], FILTER_SANITIZE_STRING);
         
         // add the name to the end of the message
-        $msg .= "\r\n\r\n" . "From: "  . $name;
+        $msg .= "\r\n\r\n" . "From: "  . $name . "\r\n" . $sender;
         // right, edge doesn't seem to allow php mail()
         // unless the sender domain matches the site domain
         // so we need some way of fixing that while
@@ -89,20 +89,53 @@ if ($contentType === "application/json") {
         // let's try putting it in $subject
 
         // $headers = "From: " . $name . " " . $sender;
+
+        // pretty sure this one works
         // $headers = 'From:' . $sender;
-        $headers = 'From:contact@guyblanchfield.co.uk';
+
+        // $headers = 'From:contact@guyblanchfield.co.uk';
+
+        // from w3schools
+        // $headers = "From: webmaster@example.com" . "\r\n" .
+        // $headers = "From: webmaster@dayeight.com" . "\r\n" .
+
+        // adapted from php manual
+        $headers = 'From: webmaster@guyblanchfield.co.uk' . "\r\n" .
+                        'Reply-To: webmaster@guyblanchfield.co.uk' . "\r\n" .
+                        'X-Mailer: PHP/' . phpversion();
 
         // always going to be me
         $recipient = "guyblanchfield@gmail.com";
         // always going to be the same
-        $subject = "Message from ".$sender." Through Your Contact Form";
+        // $subject = "Message from ".$sender." Through Your Contact Form";
+        $subject = "Message from Day Eight Contact Form";
 
         // send the message
         // mail($recipient, $subject, $msg, $headers);
         // mail($recipient, $subject, $msg, $headers);
 
+        
+        // email me for now
+        // mail("guyblanchfield@gmail.com", "Message from Day Eight Contact Form", "This is the message", "From:contact@dayeight.co.uk");
+        // mail($recipient, $subject, $msg, $headers);
+
+        // testing mail function
+        // $testto      = 'guyblanchfield@gmail.com';
+        $testto      = 'guyblanchfield@proton.me';
+        $testsubject = 'the subject';
+        $testmessage = 'hello';
+        // From: closeyou@sh-cp30.lax2.servername.online definitely works
+        // let's see if guyblanchfield.co.uk works
+        // yep, that works too
+        $testheaders = 'From: webmaster@guyblanchfield.co.uk' . "\r\n" .
+                        'Reply-To: webmaster@guyblanchfield.co.uk' . "\r\n" .
+                        'X-Mailer: PHP/' . phpversion();
+
+        mail($recipient, $subject, $msg, $headers);
+
         // echo all this stuff out for now
-        echo $name . ' ' . $sender . ' ' . $msg . ' ' . $headers . ' ' . $recipient . ' ' . $subject;
+        echo "Echoing the variables:" . "\r\n" . $name . ' ' . $sender . ' ' . $msg . ' ' . $headers . ' ' . $recipient . ' ' . $subject . "\r\n" . "End the echo";
+
     
     }
 

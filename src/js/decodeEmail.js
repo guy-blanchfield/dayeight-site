@@ -16,14 +16,14 @@ for (let i = 0; i < allElements.length; i++) {
 function updateAnchor(el) {
 	// fetch the hex-encoded string
 	// (why use innerHTML to get but textContent to set? consider changing)
-	const encoded = el.innerHTML;
+	// const encoded = el.innerHTML;
 
-	// my new stuff
-	// const encoded = el.href;
-	console.log(el.href);
-	// end my stuff
-
-	// const encoded = el.textContent;
+	// lets get encoded from the href, not the textContent/innerHTML
+	// then we can use non email adress text if we want (e.g. click here to email us)
+	// href is always going to contain "mailto:" but just in case...
+	console.log("href:", el.href);
+	const encoded = el.href.indexOf("mailto:") > -1 ? el.href.substring(el.href.indexOf("mailto:") + 7) : el.href;
+	console.log("encoded:", encoded);
 
 	// decode the email, using the decodeEmail() function from before
 	const decoded = decodeEmail(encoded);

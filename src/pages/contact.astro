@@ -46,7 +46,11 @@ import grcKey from "../js/grcKey.js";
 						ambitious brands stand out through branding, design, social, content and creative communication.
 					</p>
 
-					<p>Pop us a message. &nbsp;<a href="#sayhello">Say hello</a>. &nbsp;Let's see where it takes us.</p>
+					<!-- <a href={`mailto:${emailObf}`} class="eml-protected contact__email hidden flex-centred">{emailObf}</a> -->
+
+					<!-- <p>Pop us a message. &nbsp;<a href="#sayhello">Say hello</a>. &nbsp;Let's see where it takes us.</p> -->
+
+					<p>Drop us a message at <a href={`mailto:${emailObf}`} class="eml-protected contactpage__mailto hidden">{emailObf}</a> or <a href="#sayhello">say hello</a> using the form below.  Let's see where it takes us.</p>
 				</div>
 			</div>
 
@@ -152,7 +156,7 @@ import grcKey from "../js/grcKey.js";
 					</div>
 					-->
 
-					<!-- temporay button to test fadeins -->
+					<!-- temporary button to test fadeins -->
 					<!--  
 					<button id="fadeinbutton">Fade in</button>
 					<button id="fadeoutbutton">Fade out</button>
@@ -372,14 +376,16 @@ import grcKey from "../js/grcKey.js";
 
 	.contactpage__content p a {
 		color: hsl(var(--accent3));
-		text-decoration: underline;
-		text-underline-offset: 0.33rem;
+		font-weight: 700;
+		text-decoration: none;
+		/* text-underline-offset: 0.33rem; */
 		/* color: hsl(var(--babyblue)); */
 		/* line-height: 2; */
 	}
 
 	.contactpage__content p a:is(:hover, :focus-visible) {
-		text-decoration: none;
+		text-decoration: underline;
+		text-underline-offset: 0.33rem;
 		/* color: hsl(var(--accent)); */
 		/* color: hsl(var(--babyblue)); */
 	}
@@ -453,14 +459,15 @@ import grcKey from "../js/grcKey.js";
 		color: hsl(var(--babyblue));
 	}
 	/* mailto is the link */
-	.contactpage__mailto {
-		color: hsl(var(--white));
-		text-decoration: none;
-	}
-	.contactpage__mailto:is(:hover, :focus-visible) {
+	.contactpage__content p a.contactpage__mailto {
 		/* color: hsl(var(--orchid)); */
-		text-decoration: underline;
-		text-underline-offset: 0.5rem;
+		/* font-weight: 700; */
+		/* text-decoration: none; */
+	}
+	.contactpage__content a.contactpage__mailto:is(:hover, :focus-visible) {
+		/* color: hsl(var(--orchid)); */
+		/* text-decoration: underline; */
+		/* text-underline-offset: 0.5rem; */
 	}
 
 	@media (min-width: 992px) {
@@ -474,7 +481,7 @@ import grcKey from "../js/grcKey.js";
 		.contactpage__mailto:is(:hover, :focus-visible) {
 			/* color: hsl(var(--orchid)); */
 			/* text-decoration: underline; */
-			text-underline-offset: 1rem;
+			/* text-underline-offset: 1rem; */
 		}
 	}
 
