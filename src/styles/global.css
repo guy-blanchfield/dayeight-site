@@ -298,8 +298,27 @@ it's doable, but difficult to test */
 	}
 }
 
-/* for the fxed position first section / hero */
+/* for the fixed position first section / hero */
 /* put these styles into a utility class for hero / first sections */
+
+/* mobile style for fixed-hero-section */
+/* in mobile view the hero-fixed-section is NOT actually fixed */
+/* but I think we do want it to fill the height of the viewport  */
+.fixed-hero-section {
+	/* try to get the svh, if not, use the vh */
+	--viewheight: 100vh;
+	--viewheight: 100svh;
+
+	height: calc(var(--viewheight) - var(--header-height));
+	/* using height rather than min-height is a problem if content in the hero section exceeds the vh */
+	/* conent in the hero section has to be restricted anyway because of the fixed position and the way the main content scrolls over the hero */
+	/* but we still need a robust solution for say very narrow (<300px) mobile viewports */
+
+	/* height: var(--viewheight); */
+
+	/* border: 1px solid fuchsia; */
+}
+
 @media (min-width: 992px) {
 	.fixed-hero-section {
 		/* min-height: 75vh; */

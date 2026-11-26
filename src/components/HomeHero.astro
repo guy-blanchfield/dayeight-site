@@ -129,7 +129,12 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 
 	/* hide the pictures on mobile */
 	.hero__img {
-		display: none;
+		/* display: none; */
+	}
+
+	.picture-container {
+		height: 25%;
+		overflow: hidden;
 	}
 
 	/* desktop / laptop */
@@ -174,6 +179,8 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 		}
 
 		.picture-container {
+			/* override the height value from the mobile (25%) */
+			height: auto;
 		}
 
 		.picture-image {
