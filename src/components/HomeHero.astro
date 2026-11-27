@@ -111,14 +111,23 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 
 <style>
 	.hero {
-		display: flex;
+		/* display: flex; */
 		/* direction column for mobile */
-		flex-direction: column;
+		/* flex-direction: column; */
 		/* width: 100%; */
 		/* min-height: 100vh; */
 		/* height: 100vh; */
 
+		/* trying grid-areas layout for the home page pictures */
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: 3fr 1fr;
+		grid-template-areas: "logo-and-strap-area logo-and-strap-area" "graffiti-picture ocean-picture";
+
 		background-color: hsl(var(--background-light));
+		/* border: 2px solid blue; */
+
+		/* border: 2px solid blue; */
 
 		/* margin-bottom so some of the bg image shows through */
 		/* margin-bottom: 5rem; */
@@ -130,30 +139,40 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 	/* hide the pictures on mobile */
 	.hero__img {
 		/* display: none; */
+		/* height: auto; */
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	.picture-container {
 		/* height: 50%; */
 		overflow: hidden;
+		/* border: 2px solid red; */
 	}
 
 
 	/* these classes are now on the container divs (.picture-container), not the picture element  */
 	.graffiti {
-		/* fdii */
-		height: 8rem;
+		/* name this for the grid-template-areas above */
+		grid-area: graffiti-picture;
+		width: 100%;
+		/* height: 8rem; */
+		/* background-color: yellow; */
+		/* border: 2px solid orchid; */
 	}
 
 	.graffiti img {
-		object-position: 0 -50px;
-	}
-
-	.hero__img {
-		/* height: auto; */
+		/* object-position: 0 -50px; */
 	}
 
 	.ocean {
-		/*  */
+		/* name this for the grid-template-areas above */
+		grid-area: ocean-picture;
+		width: 100%;
+		/* background-color: green; */
+		/* border: 2px solid teal; */
+
 	}
 
 	@media (min-width: 992px) {
@@ -190,7 +209,7 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 	@media (max-width: 991px) {
 		.hero {
 			/* border: 1px solid fuchsia; */
-			/* height: 67vh; */
+			height: 80vh;
 		}
 	}
 	@media (min-width: 992px) {
@@ -253,6 +272,15 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 			visibility: visible;
 			opacity: 1;
 		}
+	}
+
+	.logo-and-strap {
+		/* name this for the grid-template-areas above */
+		grid-area: logo-and-strap-area;
+		/* width: 100%; */
+		/* height: 20rem; */
+		overflow: hidden;
+		/* border: 1px solid aqua; */
 	}
 
 	.logo-and-strap__container {
