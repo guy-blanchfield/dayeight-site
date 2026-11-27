@@ -133,13 +133,66 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 	}
 
 	.picture-container {
-		height: 25%;
+		/* height: 50%; */
 		overflow: hidden;
+	}
+
+
+	/* these classes are now on the container divs (.picture-container), not the picture element  */
+	.graffiti {
+		/* fdii */
+		height: 8rem;
+	}
+
+	.graffiti img {
+		object-position: 0 -50px;
+	}
+
+	.hero__img {
+		/* height: auto; */
+	}
+
+	.ocean {
+		/*  */
+	}
+
+	@media (min-width: 992px) {
+		.graffiti {
+			background-color: hsl(var(--accent));
+			/* we have to set background images this way
+				(for some reason we can't use url() - it errors, possibly a bug)
+				(the urls are set in the frontmatter and made available with <style define:vars)) 
+				it's either this or put them in an is:global style tag */
+
+			height: auto;
+			/* object-position: bottom; */
+			/* border: 1px solid fuchsia; */
+		}
+
+		/* reset object-position for desktop */
+		.graffiti img {
+			object-position: initial;
+		}
+
+		.ocean {
+			background-color: hsl(var(--accent3));
+			/* height value for mobile */
+			/* height: 6rem; */
+		}
 	}
 
 	/* desktop / laptop */
 	/* @media min-width was 700 */
 	/* apart from the flex-direction rule, this is all done in global now with .fixed-hero-section */
+
+	/* override fixed-hero-section height rule from global.css for mobile ONLY */
+
+	@media (max-width: 991px) {
+		.hero {
+			/* border: 1px solid fuchsia; */
+			/* height: 67vh; */
+		}
+	}
 	@media (min-width: 992px) {
 		.hero {
 			flex-direction: row;
@@ -152,6 +205,7 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 			position: fixed;
 			top: 0; */
 			/* right: 0; */
+			
 		}
 
 		.hero > * {
@@ -180,7 +234,7 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 
 		.picture-container {
 			/* override the height value from the mobile (25%) */
-			height: auto;
+			/* height: auto; */
 		}
 
 		.picture-image {
@@ -198,19 +252,6 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 		.picture-image--show {
 			visibility: visible;
 			opacity: 1;
-		}
-
-		/* these classes are now on the container divs, not the picture element  */
-		.graffiti {
-			background-color: hsl(var(--accent));
-			/* we have to set background images this way
-				(for some reason we can't use url() - it errors, possibly a bug)
-				(the urls are set in the frontmatter and made available with <style define:vars)) 
-				it's either this or put them in an is:global style tag */
-		}
-
-		.ocean {
-			background-color: hsl(var(--accent3));
 		}
 	}
 

@@ -347,24 +347,40 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 		}
 	}
 
+	/* override flex-columns mobile rule for picture-section */
+	.picture-section.flex-columns {
+		flex-direction: row;
+	}
+
 	.picture-section img {
 		/* hide these for mobile */
 		/* we're doing this on the imgs inside picture-section */
 		/* so we don't have to unset and reset display none/flex on picture-section */
-		display: none;
+		/* display: none; */
 
 		object-fit: cover;
+
+	}
+
+	.picture-section {
+		height: 10rem;
+			overflow: hidden;
+			gap: 0.5rem;
+			padding-block-end: 0.5rem;
+
+			/* need a bgc here to stop the fixed position section showing through */
+			background-color: hsl(var(--white));
 	}
 
 	@media (min-width: 992px) {
 		.picture-section {
 			height: 38rem;
-			overflow: hidden;
+			/* overflow: hidden; */
 			gap: 1rem;
 			padding-block-end: 1rem;
 
-			/* need a bgc here to stop the fixed position section shwing through */
-			background-color: hsl(var(--white));
+			/* need a bgc here to stop the fixed position section showing through */
+			/* background-color: hsl(var(--white)); */
 		}
 
 		.picture-section img {
