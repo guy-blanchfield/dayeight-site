@@ -309,10 +309,13 @@ it's doable, but difficult to test */
 	--viewheight: 100vh;
 	--viewheight: 100svh;
 
-	height: calc(var(--viewheight) - var(--header-height));
+	min-height: calc(var(--viewheight) - var(--header-height));
 	/* using height rather than min-height is a problem if content in the hero section exceeds the vh */
 	/* conent in the hero section has to be restricted anyway because of the fixed position and the way the main content scrolls over the hero */
 	/* but we still need a robust solution for say very narrow (<300px) mobile viewports */
+
+	/* see: https://www.joshwcomeau.com/css/height-enigma/ for an explanation of the height/min-height problem */
+	/* solution is to use flex containers and flex-grow 1 */
 
 	/* height: var(--viewheight); */
 
@@ -322,7 +325,8 @@ it's doable, but difficult to test */
 @media (min-width: 992px) {
 	.fixed-hero-section {
 		/* min-height: 75vh; */
-		height: calc(100vh - var(--header-height));
+		/* keep as height not min-height for time being */
+		min-height: calc(100vh - var(--header-height));
 		position: fixed;
 		top: 0;
 		z-index: 1;
@@ -442,4 +446,9 @@ button {
 .content__button--pink {
 	color: hsl(var(--white));
 	background-color: hsl(var(--pink));
+}
+
+.content__button--navy {
+	color: hsl(var(--white));
+	background-color: hsl(var(--navy));
 }

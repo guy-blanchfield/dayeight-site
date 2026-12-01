@@ -19,7 +19,7 @@ import grcKey from "../js/grcKey.js";
 ---
 
 <Layout
-	title="Day Eight - Design | Social | Creative"
+	title="Contact - Day Eight - Design | Social | Creative"
 	description="Day Eight is a creative communication agency helping people with branding, social media and PR."
 >
 	<!-- <Header bgColour="hsl(var(--babyblue))" linkColour="hsl(var(--navy))" /> -->
@@ -246,6 +246,7 @@ import grcKey from "../js/grcKey.js";
 		background-color: hsl(var(--white));
 		/* display: flex; */
 		/* flex-direction: column; */
+		
 	}
 
 	@media (min-width: 992px) {
@@ -287,12 +288,15 @@ import grcKey from "../js/grcKey.js";
 			background-position: left top;
 			background-repeat: no-repeat;
 			background-size: cover;
-
-			height: 100%;
+			/* flex grow so the empty div fills available space */
+			flex: 1;
+			/* (shorthand expands to: flex: 1 1 0%) */
 		}
 
 	@media (min-width: 992px) {
-		
+		.daydream {
+			/* height: 100%; */
+		}
 	}
 
 	@media (min-width: 992px) {

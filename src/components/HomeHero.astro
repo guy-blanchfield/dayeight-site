@@ -118,11 +118,7 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 		/* min-height: 100vh; */
 		/* height: 100vh; */
 
-		/* trying grid-areas layout for the home page pictures */
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		grid-template-rows: 3fr 1fr;
-		grid-template-areas: "logo-and-strap-area logo-and-strap-area" "graffiti-picture ocean-picture";
+		
 
 		background-color: hsl(var(--background-light));
 		/* border: 2px solid blue; */
@@ -136,7 +132,35 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 		/* z-index: 3; */
 	}
 
-	/* hide the pictures on mobile */
+	/* grid layout - ONLY for mobile! */
+	@media (max-width: 991px) {
+
+		.hero {
+		
+			/* grid-areas layout for the home page pictures */
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			grid-template-rows: 3fr 1fr;
+			grid-template-areas: "logo-and-strap-area logo-and-strap-area" "graffiti-picture ocean-picture";
+
+		}
+
+		.logo-and-strap {
+			/* name this for the grid-template-areas above */
+			grid-area: logo-and-strap-area;
+		}
+
+		.graffiti {
+			/* name this for the grid-template-areas above */
+			grid-area: graffiti-picture;
+		}
+
+		.ocean {
+			/* name this for the grid-template-areas above */
+			grid-area: ocean-picture;
+		}
+	}
+
 	.hero__img {
 		/* display: none; */
 		/* height: auto; */
@@ -154,8 +178,6 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 
 	/* these classes are now on the container divs (.picture-container), not the picture element  */
 	.graffiti {
-		/* name this for the grid-template-areas above */
-		grid-area: graffiti-picture;
 		width: 100%;
 		/* height: 8rem; */
 		/* background-color: yellow; */
@@ -167,8 +189,6 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 	}
 
 	.ocean {
-		/* name this for the grid-template-areas above */
-		grid-area: ocean-picture;
 		width: 100%;
 		/* background-color: green; */
 		/* border: 2px solid teal; */
@@ -214,6 +234,8 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 	}
 	@media (min-width: 992px) {
 		.hero {
+			/* desktop display is flex, mobile is grid (see above) */
+			display: flex;
 			flex-direction: row;
 			/* height: calc(100vh - var(--header-height)); */
 			/* because position fixed essentially takes the element out of its context, it won't naturally fill the space */
@@ -275,8 +297,9 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 	}
 
 	.logo-and-strap {
-		/* name this for the grid-template-areas above */
-		grid-area: logo-and-strap-area;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 		/* width: 100%; */
 		/* height: 20rem; */
 		overflow: hidden;
@@ -291,9 +314,10 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 		justify-content: center;
 		align-items: center;
 		/* padding: 5rem 0 4rem 0; */
-		padding: 4rem 0;
-		padding-block-start: 6rem;
-		padding-block-end: 4rem;
+		/* padding: 4rem 0; */
+		/* little bit of bottom-padding so the vertical centering (see parent) doesn't centre it exactly? */
+		/* padding-block-start: 3rem; */
+		/* padding-block-end: 3rem; */
 		padding-inline: 0;
 		/* background-color: aqua; */
 
@@ -372,12 +396,12 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 			/* so it fills available horizontal space */
 			flex-basis: 100%;
 
-			display: flex;
-			flex-direction: column;
+			/* display: flex; */
+			/* flex-direction: column; */
 			/* no gap because of the more-link, which counts as a flex item */
 			/* gap: 4rem; */
-			justify-content: center;
-			align-items: center;
+			/* justify-content: center; */
+			/* align-items: center; */
 			/* padding: 5rem 0 4rem 0; */
 			padding: 5rem 0;
 			/* background-color: aqua; */

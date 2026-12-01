@@ -102,7 +102,7 @@ const emailObf = obfuscateEmail("hello@dayeightagency.co.uk", 156);
 					<!-- sizes is what will be added to the picture or img element as attribute to tell the broswer
 					 which image to use depending on media display size -->
 					<Picture
-						class="contact__img picture-image picture-image--hide"
+						class="picture-image picture-image--hide"
 						src={helloImage}
 						formats={["webp", "jpeg"]}
 						widths={[240, 540, 720, 960, 1280, 1920]}
@@ -284,11 +284,6 @@ const emailObf = obfuscateEmail("hello@dayeightagency.co.uk", 156);
 		outline: none;
 	}
 
-	.contact__img {
-		/* hide the large image for mobile */
-		display: none;
-	}
-
 	/* social-links stuff now in separate section */
 
 	/* contact flex stuff for desktop only */
@@ -313,10 +308,6 @@ const emailObf = obfuscateEmail("hello@dayeightagency.co.uk", 156);
 
 		.contact__heading {
 			font-size: 4rem;
-		}
-
-		.contact__img {
-			display: initial;
 		}
 
 		.hello {
