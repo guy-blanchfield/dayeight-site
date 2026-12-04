@@ -120,7 +120,8 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 
 		
 
-		background-color: hsl(var(--background-light));
+		/* background-color: hsl(var(--background-light)); */
+		
 		/* border: 2px solid blue; */
 
 		/* border: 2px solid blue; */
@@ -140,8 +141,13 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 			/* grid-areas layout for the home page pictures */
 			display: grid;
 			grid-template-columns: 1fr 1fr;
-			grid-template-rows: 3fr 1fr;
+			grid-template-rows: 4fr 1fr;
 			grid-template-areas: "logo-and-strap-area logo-and-strap-area" "graffiti-picture ocean-picture";
+
+			/* override min-height from global.css */
+			min-height: auto;
+			/* padding-block-start on the about-us section is 4rem, so add 3rem here */
+			height: calc(var(--viewheight) - calc(var(--header-height) + 3rem));
 
 		}
 
@@ -159,26 +165,36 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 			/* name this for the grid-template-areas above */
 			grid-area: ocean-picture;
 		}
+
+		.picture-container {
+			/* there needs to be a discrete height value on the picture container divs for the grid-template-rows ratios to work */
+			/* otherwise the size of the images determines the layout*/
+			/* height: 1px; */
+			/* at very low widths (<280px) the graffiti div doesn't fill the available space, so set a minimum height and 
+			kill two birds with one stone*/
+			/* the image still won't stretch to fill the container but at least we get the purple background */
+			min-height: 100px;
+		}
+
+		.picture-container picture {
+			
+		}
 	}
 
 	.hero__img {
-		/* display: none; */
-		/* height: auto; */
+		/* we need height to be auto for mobile, 100% for desktop (see below) */
 		width: 100%;
-		height: 100%;
+		height: auto;
 		object-fit: cover;
 	}
 
-	.picture-container {
-		/* height: 50%; */
-		overflow: hidden;
-		/* border: 2px solid red; */
-	}
+	
 
 
 	/* these classes are now on the container divs (.picture-container), not the picture element  */
 	.graffiti {
 		width: 100%;
+		background-color: hsl(var(--darklavender));
 		/* height: 8rem; */
 		/* background-color: yellow; */
 		/* border: 2px solid orchid; */
@@ -190,34 +206,8 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 
 	.ocean {
 		width: 100%;
-		/* background-color: green; */
+		background-color: hsl(var(--teal));
 		/* border: 2px solid teal; */
-
-	}
-
-	@media (min-width: 992px) {
-		.graffiti {
-			background-color: hsl(var(--accent));
-			/* we have to set background images this way
-				(for some reason we can't use url() - it errors, possibly a bug)
-				(the urls are set in the frontmatter and made available with <style define:vars)) 
-				it's either this or put them in an is:global style tag */
-
-			height: auto;
-			/* object-position: bottom; */
-			/* border: 1px solid fuchsia; */
-		}
-
-		/* reset object-position for desktop */
-		.graffiti img {
-			object-position: initial;
-		}
-
-		.ocean {
-			background-color: hsl(var(--accent3));
-			/* height value for mobile */
-			/* height: 6rem; */
-		}
 	}
 
 	/* desktop / laptop */
@@ -229,7 +219,8 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 	@media (max-width: 991px) {
 		.hero {
 			/* border: 1px solid fuchsia; */
-			height: 80vh;
+			/* 80vh is kind of arbitrary here, just so a bit of the first section shows after the hero on the homepage */
+			/* height: calc(80vh - var(--header-height)); */
 		}
 	}
 	@media (min-width: 992px) {
@@ -266,16 +257,15 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 		}
 
 		.hero__img {
-			display: initial;
-			width: 100%;
+			/* override height: auto for desktop */
 			height: 100%;
-			/* border: 2px solid firebrick; */
-			object-fit: cover;
 		}
 
 		.picture-container {
-			/* override the height value from the mobile (25%) */
+			/* override the aspect-ratio value from the mobile */
+			/* aspect-ratio: auto */
 			/* height: auto; */
+			overflow: hidden;
 		}
 
 		.picture-image {
@@ -302,8 +292,13 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 		align-items: center;
 		/* width: 100%; */
 		/* height: 20rem; */
-		overflow: hidden;
+		/* overflow: hidden; */
 		/* border: 1px solid aqua; */
+
+		/* background-color should probably be set on this div, as bgcs are set on the ocean and graffiti sections */
+		/* i.e. the children of the hero section */
+		/* if not here, it should be .hero */
+		background-color: hsl(var(--lime));
 	}
 
 	.logo-and-strap__container {
@@ -420,7 +415,7 @@ import oceanImage from "../assets/images/ocean-fullscale.jpg";
 
 			/* border: 1px solid fuchsia; */
 			/* background-color: aquamarine; */
-			background-color: hsl(var(--accent2));
+			/* background-color: hsl(var(--accent2)); */
 
 			/* for the background animated resize */
 			/* background-position: center; */

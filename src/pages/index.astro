@@ -140,8 +140,10 @@ const emailObf = obfuscateEmail("hello@dayeightagency.co.uk", 156);
 	}
 
 	.about-us > :first-child {
-		padding: 4rem 3rem;
-		padding: 4rem 3rem 0 3rem;
+		/* padding: 4rem 3rem 0 3rem; */
+		padding-block-start: 4rem;
+		padding-block-end: 0;
+		padding-inline: 3rem;
 		/* padding top but not bottom for mobile
 			because it stacks, the following div's top padding 
 			will take care of it */

@@ -309,24 +309,35 @@ it's doable, but difficult to test */
 	--viewheight: 100vh;
 	--viewheight: 100svh;
 
-	min-height: calc(var(--viewheight) - var(--header-height));
+	/* let's get a var for the view port aspect ratio */
+	--viewratio: calc(var(--viewheight) / 100vw);
+
+	/* min-height: calc(var(--viewheight) - var(--header-height)); */
 	/* using height rather than min-height is a problem if content in the hero section exceeds the vh */
-	/* conent in the hero section has to be restricted anyway because of the fixed position and the way the main content scrolls over the hero */
+	/* content in the hero section has to be restricted anyway because of the fixed position and the way the main content scrolls over the hero */
 	/* but we still need a robust solution for say very narrow (<300px) mobile viewports */
 
 	/* see: https://www.joshwcomeau.com/css/height-enigma/ for an explanation of the height/min-height problem */
 	/* solution is to use flex containers and flex-grow 1 */
 
-	/* height: var(--viewheight); */
+	/* yeah I think min-height will be sufficient for mobile */
+	/* NB!!! this is overridden by .hero in HomeHero.astro for the homepage on mobile */
+	/* and a height is also set there */
 
-	/* border: 1px solid fuchsia; */
+	/* Also NB!!! we can't use height for mobile because at low widths the hero / intro text might exceed the fixed height
+	and start to overlap the contact form */
+	min-height: calc(var(--viewheight) - var(--header-height));
+	
+
+	/* border: 2px solid fuchsia; */
 }
 
 @media (min-width: 992px) {
 	.fixed-hero-section {
-		/* min-height: 75vh; */
-		/* keep as height not min-height for time being */
-		min-height: calc(100vh - var(--header-height));
+		/* reset min-height so it doesn't interfere with height */
+		min-height: auto;
+		/* keep as height not min-height for time being, I think min-height is just being ignored anyway, behaviour is identical if the min-height rule is omitted? */
+		height: calc(100vh - var(--header-height));
 		position: fixed;
 		top: 0;
 		z-index: 1;

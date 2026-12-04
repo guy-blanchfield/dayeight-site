@@ -176,6 +176,10 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 		min-height: 88%;
 		justify-content: space-between;
 		align-items: start;
+		/* we can put a bigger gap here to push the button down a bit, because content is justified space-between 
+		so the bigger gap won't have any effect in desktop view
+		for example, an 8rem gap won't have any affect until vh gets to about 700 (ipad mini is 744) */
+		gap: 6rem;
 	}
 
 	.ourwork .section__content {
