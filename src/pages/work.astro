@@ -7,8 +7,14 @@ import { Picture } from "astro:assets";
 
 // fullscale images for <Picture>
 // import carolineImage from "../assets/images/caroline-temp-lowres-opacity75.png";
-import carolineImage from "../assets/images/day-eight-caroline.png";
-import artofdyeingImage from "../assets/images/artofdyeing.png";
+// import carolineImage from "../assets/images/day-eight-caroline.png";
+import randrImage from "../assets/images/work-cards/work-section-card-image-randr.jpg";
+import hallstoneImage from "../assets/images/work-cards/work-section-card-image-hallstone.jpg";
+import bdaImage from "../assets/images/work-cards/work-section-card-image-bda.jpg";
+import fundiImage from "../assets/images/work-cards/work-section-card-image-fundi.jpg";
+import royalmintImage from "../assets/images/work-cards/work-section-card-image-royalmint.jpg";
+import ossaattImage from "../assets/images/work-cards/work-section-card-image-ossaatt.jpg";
+
 import howwilltodayImage from "../assets/images/howwilltoday.png";
 import weseeyouImage from "../assets/images/weseeyou.png";
 
@@ -75,9 +81,38 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 					<div class="section__content">
 						<h2 class="section__heading serif-fancy">Our work.</h2>
 
-						<p>
-							Cards go here. Not in a paragraph though obvs. Duh.
-						</p>
+						<div class="section__cards">
+							<div class="section__card">
+								<Picture src={royalmintImage} alt="Royal Mint Coin Hunt" />
+								<div class="section-card__strap">A creative direction for small change</div>
+								<div class="section-card__client">The Royal Mint</div>
+							</div>
+							<div class="section__card">
+								<Picture src={ossaattImage} alt="Ossaatt - We See You" />
+								<div class="section-card__strap">Design for extraordinary minds</div>
+								<div class="section-card__client">OSSAATT</div>
+							</div>
+							<div class="section__card">
+								<Picture src={fundiImage} alt="Fundi" />
+								<div class="section-card__strap">Giving a fast-growing startup space to scale</div>
+								<div class="section-card__client">Fundi</div>
+							</div>
+							<div class="section__card">
+								<Picture src={randrImage} alt="Roc + Rudi" />
+								<div class="section-card__strap">Big ideas and playful prints for little people</div>
+								<div class="section-card__client">Roc + Rudi</div>
+							</div>
+							<div class="section__card">
+								<Picture src={hallstoneImage} alt="Hallstone" />
+								<div class="section-card__strap">Bold branding for trade - from the ground up</div>
+								<div class="section-card__client">Hallstone</div>
+							</div>
+							<div class="section__card">
+								<Picture src={bdaImage} alt="Bermuda Diabetes Association" />
+								<div class="section-card__strap">Information design for impact and clarity</div>
+								<div class="section-card__client">Bermuda Diabetes Association</div>
+							</div>
+						</div>
 
 						
 					</div>
@@ -125,10 +160,6 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 
 	.ourwork {
 		/* background-color: hsl(var(--babyblue)); */
-		background-color: hsl(var(--white));
-	}
-
-	.letscreate {
 		background-color: hsl(var(--white));
 	}
 
@@ -180,10 +211,110 @@ const ilikeyouBgImage = 'url(/images/day-eight-likes-you-960.jpg)';
 		so the bigger gap won't have any effect in desktop view
 		for example, an 8rem gap won't have any affect until vh gets to about 700 (ipad mini is 744) */
 		gap: 6rem;
+
+		/* max-width: 1000px; */
 	}
 
 	.ourwork .section__content {
-		align-items: start;
+		/* align-items: start; */
+		max-width: 1200px;
+		/* border: 1px solid fuchsia; */
+	}
+
+	.ourwork .section__cards {
+
+		/* see kp's video on how to achive the max number of columns thing */
+		/* https://youtu.be/CHULPvkXIRo */
+
+		/* put the variables for the cards grid here so we can add the media query for any vars */
+		
+
+		/* variables */
+
+		/* the maximum number of columns */
+		--grid-max-col-count: 3;
+		/* the minimum column width */
+		--grid-min-col-width: 180px;
+		/* the gap size */
+		--grid-gap: 1rem;
+	}
+
+	@media (min-width: 992px) {
+		.ourwork .section__cards {
+			--grid-gap: 2rem;
+		}
+	}
+
+	.ourwork .section__cards {
+
+		/* see kp's video on how to achive the max number of columns thing */
+		/* https://youtu.be/CHULPvkXIRo */
+
+		/* variables are in a separate ruleset above */
+
+		/* calculations - do not touch! */
+
+		/* grid column width calculation - the value that we compare to min-col-width with a max() */
+		/* i.e. this value will be the column width unless it's smaller than min-col-width */
+		/* it's essentially 100% of the available space divided by max-col-count, with the gaps taken into account */
+		/* it's not actually the minimum width a column can be, rather the minimum width a column should be to ensure that
+		auto-fit doesn't create more than the maximum columns count */
+		/* (it's actually the maximum width a column can be in this system!!) */
+		--grid-col-width-calc: calc((100% - (var(--grid-gap) * (var(--grid-max-col-count) - 1))) / var(--grid-max-col-count));
+		
+		/* grid column min width calculation - this is the value that will go first in the minmax() part of the repeat() */
+		/* its the max() of the column width calculation and the minimum column width */
+		/* and then the whole thing is wrapped in a min() so that at very low widths, if the calculated column width 
+		is larger than the available space, we use 100% as the column width instead */
+		--grid-col-min-width-calc: min(max(var(--grid-col-width-calc), var(--grid-min-col-width)), 100%);
+
+
+		display: grid;
+		/* this grid-template-columns rule basically says (because of the precalculated value that we use in the minmax()): */
+		/* divide the available space into equal parts (1fr) BUT don't allow those parts to exceed a maximum width or get smaller than a minimum width */
+		/* HOWEVER!! if the min width is larger than the available space, use 100% instead */
+		/* maximum being --grid-col-width-calc and minimum being --grid-min-col-width */
+		grid-template-columns: repeat(
+				auto-fit, 
+				minmax(var(--grid-col-min-width-calc), 1fr));
+		gap: var(--grid-gap);
+		/* border: 1px solid aqua; */
+	}
+
+	@media (min-width: 992px) {
+		.ourwork .section__cards {
+			
+		}
+	}
+
+	.section__card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.section-card__strap {
+		/* font-size: larger; */
+		text-wrap: pretty;
+		line-height: 1.25;
+	}
+
+	@media (min-width: 992px) {
+		.section-card__strap {
+			font-size: larger;
+			/* text-wrap: pretty; */
+		}
+	}
+
+	.section-card__client {
+		font-size: smaller;
+		color: hsl(var(--midgrey));
+	}
+
+	@media (min-width: 992px) {
+		.section-card__client {
+			margin-block-start: 0.25rem;
+		}
 	}
 
 	/* :is(.intro, .builtonpassion, .letscreate) .content__button {
